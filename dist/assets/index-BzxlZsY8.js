@@ -1,0 +1,1 @@
+const a=[{value:"aguardando",label:"Aguardando confirmação"},{value:"confirmado",label:"Confirmado"},{value:"preparacao",label:"Em preparação"},{value:"pronto_retirada",label:"Pronto para retirada"},{value:"saiu_entrega",label:"Saiu para entrega"},{value:"concluido",label:"Concluído"},{value:"cancelado",label:"Cancelado"}];export{a as O};

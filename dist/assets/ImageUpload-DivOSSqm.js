@@ -1,0 +1,11 @@
+import{r as c,j as e,x as h,f as y}from"./index-Cz4WQT9U.js";import{c as u}from"./createLucideIcon-DEaHFXwb.js";import{T as j}from"./trash-2-IxS_rLDg.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const p=u("ImagePlus",[["path",{d:"M16 5h6",key:"1vod17"}],["path",{d:"M19 2v6",key:"4bpg5p"}],["path",{d:"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5",key:"1ue2ih"}],["path",{d:"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",key:"1xmnt7"}],["circle",{cx:"9",cy:"9",r:"2",key:"af1f0g"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const b=u("LoaderCircle",[["path",{d:"M21 12a9 9 0 1 1-6.219-8.56",key:"13zald"}]]);function v({value:a,onChange:l,folder:x,label:i}){const r=c.useRef(null),[n,o]=c.useState(!1),[d,m]=c.useState("");async function f(s){if(s){o(!0),m("");try{l(await h(s,x))}catch(t){m(y(t,"Não foi possível enviar a imagem."))}finally{o(!1),r.current&&(r.current.value="")}}}return e.jsxs("div",{children:[e.jsx("span",{className:"label",children:i}),e.jsxs("div",{className:"flex items-center gap-4",children:[e.jsx("div",{className:"flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-cafe/30 bg-creme",children:a?e.jsx("img",{src:a,alt:"",className:"h-full w-full object-cover"}):e.jsx(p,{size:24,className:"text-cafe/40","aria-hidden":"true"})}),e.jsxs("div",{className:"flex flex-wrap gap-2",children:[e.jsxs("button",{type:"button",className:"btn btn-outline !py-2",disabled:n,onClick:()=>{var s;return(s=r.current)==null?void 0:s.click()},children:[n?e.jsx(b,{size:16,className:"animate-spin"}):e.jsx(p,{size:16}),a?"Trocar foto":"Escolher foto"]}),a&&e.jsxs("button",{type:"button",className:"btn btn-danger !py-2",onClick:()=>l(null),children:[e.jsx(j,{size:16})," Remover"]})]}),e.jsx("input",{ref:r,type:"file",accept:"image/*",className:"sr-only","aria-label":i,onChange:s=>{var t;return void f((t=s.target.files)==null?void 0:t[0])}})]}),d&&e.jsx("p",{role:"alert",className:"mt-2 text-xs text-red-800",children:d})]})}export{v as I};

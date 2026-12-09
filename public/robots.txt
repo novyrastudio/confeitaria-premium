@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Troque pelo seu domínio real
+Sitemap: https://seudominio.com.br/sitemap.xml

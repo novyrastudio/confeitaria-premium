@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-creme font-sans text-cafe antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-mostarda;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14;
+  }
+  /* Rótulos minúsculos em caixa-alta, como o menu e as legendas da referência */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em];
+  }
+  .section-title {
+    @apply text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl;
+  }
+
+  /* Botões em pílula (referência: "FIND AT BAKERY"), CTA em mostarda */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[12px] font-medium uppercase tracking-[0.08em] transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply bg-mostarda text-chocolate hover:bg-[#b48a2c];
+  }
+  .btn-dark {
+    @apply bg-cafe text-creme hover:bg-chocolate;
+  }
+  .btn-outline-light {
+    @apply border border-creme/40 text-creme hover:bg-creme/10;
+  }
+  .btn-outline {
+    @apply border border-cafe/30 text-cafe hover:bg-cafe/5;
+  }
+  .btn-danger {
+    @apply border border-red-700/30 text-red-800 hover:bg-red-50;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-cafe/20 bg-white px-4 py-3 text-sm text-chocolate outline-none transition placeholder:text-cafe/40 focus:border-mostarda focus:ring-2 focus:ring-mostarda/30;
+  }
+  /* Campo só com linha inferior (referência: e-mail do rodapé) */
+  .input-line {
+    @apply w-full border-0 border-b border-cafe/40 bg-transparent px-0 py-2 text-[13px] text-cafe outline-none transition placeholder:text-cafe/50 focus:border-mostarda;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-cafe/70;
+  }
+  .card-admin {
+    @apply rounded-2xl border border-cafe/10 bg-white p-5;
+  }
+  .skeleton {
+    @apply animate-pulse bg-baunilha;
+  }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+  .hero-cake { --tilt-x: 0deg; --tilt-y: 0deg; --float-x: 0px; --float-y: 0px; transform: perspective(900px) translate3d(var(--float-x), var(--float-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); animation: cake-float 6s ease-in-out infinite; touch-action: pan-y; cursor: grab; transition: transform 350ms ease; }
+  .hero-cake.is-dragging { animation-play-state: paused; cursor: grabbing; transition: none; }
+  .hero-cake img { transition: transform 800ms cubic-bezier(.2,.7,.2,1); }
+  .hero-cake:hover img { transform: scale(1.035); }
+  .product-card { transition: transform 300ms ease, filter 300ms ease; }
+  .product-card:hover { transform: translateY(-5px); }
+  .product-photo img { transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
+  .product-card:hover .product-photo img { transform: scale(1.055); }
+  @keyframes cake-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; }
+    .hero-cake { animation: none; }
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
